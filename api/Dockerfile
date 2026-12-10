@@ -7,8 +7,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends git unzip libpq
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /app
 COPY . .
-RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader \
-    && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+RUN mkdir -p bootstrap/cache storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs storage/app/private storage/app/public \
+    && composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader \
     && chmod -R 775 storage bootstrap/cache
 
 EXPOSE 8080
