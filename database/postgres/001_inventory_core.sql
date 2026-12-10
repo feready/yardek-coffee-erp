@@ -59,7 +59,7 @@ CREATE TABLE suppliers (
   address TEXT,
   is_active BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
 CREATE TABLE purchase_receipts (
@@ -172,6 +172,17 @@ CREATE TABLE stock_count_items (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   UNIQUE (stock_count_id, ingredient_id)
 );
+
+-- Enforce append-only behavior for the stock ledger; corrections must be reversal rows.
+CREATE FUNCTION prevent_inventory_movement_mutation() RETURNS trigger AS $
+BEGIN
+  RAISE EXCEPTION 'inventory_movements is append-only; post a reversal instead';
+END;
+$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_inventory_movements_immutable
+BEFORE UPDATE OR DELETE ON inventory_movements
+FOR EACH ROW EXECUTE FUNCTION prevent_inventory_movement_mutation();
 
 CREATE INDEX idx_inventory_movements_item_time ON inventory_movements (ingredient_id, occurred_at DESC);
 CREATE INDEX idx_inventory_movements_location_time ON inventory_movements (location_id, occurred_at DESC);
