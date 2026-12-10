@@ -13,8 +13,8 @@ Artisan::command('yardek:create-admin', function () {
         return 1;
     }
     if (DB::table('users')->where('email',$email)->exists()) {
-        $this->error('An account with this email already exists. No changes made.');
-        return 1;
+        $this->info('Owner account already exists; no changes made.');
+        return 0;
     }
     DB::table('users')->insert([
         'name'=>'Yardek Owner','email'=>$email,'password'=>Hash::make($password),'role'=>'owner',
