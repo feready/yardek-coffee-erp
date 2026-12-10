@@ -34,13 +34,13 @@ Artisan::command('yardek:bootstrap-inventory', function () {
         ['code'=>'PCS','name'=>'Pieces','dimension'=>'count'],
         ['code'=>'BTL','name'=>'Bottle','dimension'=>'count'],
     ] as $unit) {
-        DB::table('units')->updateOrInsert(['code'=>$unit['code']],$unit);
+        DB::table('units')->updateOrInsert(['code'=>$unit['code']],$unit+['id'=>DB::table('units')->where('code',$unit['code'])->value('id') ?? (string) Str::uuid()]);
     }
     foreach ([
         ['code'=>'WH-CENTRAL','name'=>'Gudang Pusat Yardek','location_type'=>'central_warehouse','outlet_id'=>null],
         ['code'=>'TRANSIT','name'=>'Lokasi Transit Transfer','location_type'=>'transit','outlet_id'=>null],
     ] as $location) {
-        DB::table('inventory_locations')->updateOrInsert(['code'=>$location['code']],$location+['is_active'=>true,'created_at'=>$now,'updated_at'=>$now]);
+        DB::table('inventory_locations')->updateOrInsert(['code'=>$location['code']],$location+['id'=>DB::table('inventory_locations')->where('code',$location['code'])->value('id') ?? (string) Str::uuid(),'is_active'=>true,'created_at'=>$now,'updated_at'=>$now]);
     }
     $this->info('Unit standar, Gudang Pusat, dan Lokasi Transit berhasil disiapkan.');
     return 0;
