@@ -49,3 +49,6 @@ Deployment note: The Railway API start command runs migrations and then starts t
 
 
 Deployment note: API startup runs migrations through an explicit shell and then replaces the shell with the Laravel HTTP server so the process remains attached to Railway's runtime.
+
+
+Initial setup commands are executed idempotently during API startup: owner account, standard units, central warehouse, transit location, and five outlet locations are bootstrapped from the configured environment.
