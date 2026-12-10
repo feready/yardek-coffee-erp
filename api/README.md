@@ -46,3 +46,6 @@ This is an initial inventory API foundation, not yet a production-ready ERP. Bef
 The Railway start command runs the migrations and idempotent bootstrap commands for the owner account, standard inventory locations, and the five starter outlets before starting the API server.
 
 Deployment note: The Railway API start command runs migrations and then starts the HTTP server.
+
+
+Deployment note: API startup runs migrations through an explicit shell and then replaces the shell with the Laravel HTTP server so the process remains attached to Railway's runtime.
