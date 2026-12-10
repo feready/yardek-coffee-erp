@@ -26,13 +26,13 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/locations',[InventoryController::class,'locations']);
         Route::get('/balances',[InventoryController::class,'balances']);
         Route::get('/movements',[InventoryController::class,'movements']);
-        Route::post('/transfers',[InventoryController::class,'createTransfer']);
+        Route::post('/transfers',[InventoryController::class,'createTransfer'])->middleware('role:owner,head_office,inventory_manager,store_manager');
         Route::post('/transfers/{id}/approve',[InventoryController::class,'approveTransfer'])->middleware('role:owner,head_office,inventory_manager');
         Route::post('/transfers/{id}/dispatch',[InventoryController::class,'dispatchTransfer'])->middleware('role:owner,head_office,inventory_manager');
         Route::post('/transfers/{id}/receive',[InventoryController::class,'receiveTransfer']);
         Route::post('/receipts',[InventoryController::class,'createReceipt'])->middleware('role:owner,head_office,inventory_manager');
         Route::post('/receipts/{id}/post',[InventoryController::class,'postReceipt'])->middleware('role:owner,head_office,inventory_manager');
-        Route::post('/counts',[InventoryController::class,'createCount']);
-        Route::post('/counts/{id}/post',[InventoryController::class,'postCount']);
+        Route::post('/counts',[InventoryController::class,'createCount'])->middleware('role:owner,head_office,inventory_manager,store_manager');
+        Route::post('/counts/{id}/post',[InventoryController::class,'postCount'])->middleware('role:owner,head_office,inventory_manager,store_manager');
     });
 });
