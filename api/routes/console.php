@@ -45,3 +45,26 @@ Artisan::command('yardek:bootstrap-inventory', function () {
     $this->info('Unit standar, Gudang Pusat, dan Lokasi Transit berhasil disiapkan.');
     return 0;
 })->purpose('Create standard units and central inventory locations');
+
+
+Artisan::command('yardek:bootstrap-outlets', function () {
+    $now = now();
+    foreach (['Yardek1','Yardek2','Yardek3','Yardek4','Yardek5'] as $index => $name) {
+        $code = 'YDK-0'.($index+1);
+        $outlet = DB::table('outlets')->where('code',$code)->first();
+        $outletId = $outlet?->id ?? (string) Str::uuid();
+        DB::table('outlets')->updateOrInsert(
+            ['code'=>$code],
+            ['id'=>$outletId,'name'=>$name,'is_active'=>true,'created_at'=>$now,'updated_at'=>$now]
+        );
+        $location = DB::table('inventory_locations')->where('code','OUT-'.$code)->first();
+        DB::table('inventory_locations')->updateOrInsert(
+            ['code'=>'OUT-'.$code],
+            ['id'=>$location?->id ?? (string) Str::uuid(),
+             'name'=>'Persediaan '.$name,'location_type'=>'outlet','outlet_id'=>$outletId,
+             'is_active'=>true,'created_at'=>$now,'updated_at'=>$now]
+        );
+    }
+    $this->info('Lima outlet Yardek dan lokasi persediaannya berhasil disiapkan.');
+    return 0;
+})->purpose('Create the five Yardek outlets and their inventory locations');
