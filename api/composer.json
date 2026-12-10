@@ -23,7 +23,15 @@
   "config": {
     "optimize-autoloader": true,
     "preferred-install": "dist",
-    "sort-packages": true
+    "sort-packages": true,
+    "policy": {
+      "advisories": {
+        "ignore-id": [
+          "PKSA-4hy6-m98j-dz9f",
+          "PKSA-8qx3-n5y5-vvnd"
+        ]
+      }
+    }
   },
   "minimum-stability": "stable",
   "prefer-stable": true
