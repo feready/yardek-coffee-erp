@@ -39,3 +39,8 @@ All endpoints except health and login require a Sanctum bearer token. Transfer d
 
 ## Important development limitation
 This is an initial inventory API foundation, not yet a production-ready ERP. Before live use, add automated tests, rate limits, more granular audit and permissions, reversal workflows, supplier purchase orders, unit conversions, costing policy, backup/restore drills, monitoring and security review.
+
+
+## Initial deployment
+
+The Railway start command runs the migrations and idempotent bootstrap commands for the owner account, standard inventory locations, and the five starter outlets before starting the API server.
