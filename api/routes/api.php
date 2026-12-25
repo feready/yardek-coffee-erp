@@ -9,6 +9,7 @@ Route::get('/health', fn () => response()->json(['ok'=>true,'service'=>'yardek-c
 Route::post('/auth/login',[AuthController::class,'login']);
 
 Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/demo/seed',[DemoDataController::class,'seed'])->middleware('role:owner');
     Route::post('/auth/logout',[AuthController::class,'logout']);
     Route::get('/auth/me',[AuthController::class,'me']);
 
